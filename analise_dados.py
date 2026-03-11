@@ -8,8 +8,6 @@ import matplotlib.pyplot as plt
 
 file_path = "airline_ticket_prices_dataset.csv"
 
-#Explicar Dataset
-
 df = kagglehub.load_dataset(
   KaggleDatasetAdapter.PANDAS,
   "syedaeman2212/airline-ticket-prices-dataset",
@@ -63,12 +61,12 @@ def variancia_e_desvio_padrao():
     desvio_padrao_dias_antes_viagem = df["Days_Before_Departure"].std()
 
     print(f"O desvio padrão dos preços é : ${desvio_padrao_preco:.2f}")
-    print(f"O desvio padrão de quantos dias antes as pessoas compram a passagem antes da viagem é: {desvio_padrao_preco:.2f}\n")
+    print(f"O desvio padrão de quantos dias antes as pessoas compram a passagem antes da viagem é: {desvio_padrao_dias_antes_viagem:.2f}\n")
 
 
 mostrar_v_p = variancia_e_desvio_padrao()
 
-#Explicar tipico e prevísivel
+# histograma
 
 def histograma():
     fig, axes = plt.subplots(1, 2, figsize=(12, 5))
@@ -82,16 +80,13 @@ def histograma():
     axes[1].set_ylabel("Frequência")
     plt.tight_layout()
     plt.show()
-    #print("Preço - média:", np.mean(df["Price_USD"]))
-    #print("Preço - mediana:", np.median(df["Price_USD"]))
-    #print("Distância em km - média:", np.mean(df["Distance_km"]))
-    #print("Distância em km- mediana:", np.median(df["Distance_km"]))
+    
 
 
 mostrar_hist = histograma()
 
-# Responder as perguntas
 
+# correlação e scatterplot
 
 def correlacao():
     plt.scatter(df["Price_USD"], df["Distance_km"], color='lightgreen')
@@ -102,7 +97,8 @@ def correlacao():
 
 mostrar_correlacao = correlacao()
 
-# Fazer relatório 5 linhas
+
+# Calculo do IQR
 def iqr(series):
     s = series.dropna()
     q1 = s.quantile(0.25)
@@ -135,7 +131,7 @@ def boxplot_com_outliers(df,variavel):
 mostrar_boxplot_com_out = boxplot_com_outliers(df, "Price_USD")
 
 #boxplot sem os outliers
-#Ta com um outlier ainda nao sei porque
+
 
 def boxplot_sem_outliers(df,variavel):
     mask, low, high = iqr(df[variavel])
